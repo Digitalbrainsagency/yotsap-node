@@ -1,0 +1,251 @@
+{
+  "operations": {
+    "status": {
+      "method": "GET",
+      "path": "/v1/status",
+      "params": [],
+      "required": []
+    },
+    "messages": {
+      "method": "GET",
+      "path": "/v1/messages",
+      "params": [
+        "chatId",
+        "phone"
+      ],
+      "required": []
+    },
+    "chats": {
+      "method": "GET",
+      "path": "/v1/chats",
+      "params": [],
+      "required": []
+    },
+    "groups": {
+      "method": "GET",
+      "path": "/v1/groups",
+      "params": [],
+      "required": []
+    },
+    "exists": {
+      "method": "GET",
+      "path": "/v1/exists",
+      "params": [
+        "phone"
+      ],
+      "required": [
+        "phone"
+      ]
+    },
+    "sendText": {
+      "method": "POST",
+      "path": "/v1/sendText",
+      "params": [
+        "chatId",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "text"
+      ]
+    },
+    "sendPoll": {
+      "method": "POST",
+      "path": "/v1/sendPoll",
+      "params": [
+        "chatId",
+        "options",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "options",
+        "text"
+      ]
+    },
+    "sendImage": {
+      "method": "POST",
+      "path": "/v1/sendImage",
+      "params": [
+        "chatId",
+        "data",
+        "filename",
+        "mimetype",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "data",
+        "mimetype"
+      ],
+      "mimetypes": [
+        "image/png",
+        "image/jpeg"
+      ]
+    },
+    "sendVideo": {
+      "method": "POST",
+      "path": "/v1/sendVideo",
+      "params": [
+        "chatId",
+        "data",
+        "filename",
+        "mimetype",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "data",
+        "mimetype"
+      ],
+      "mimetypes": [
+        "video/mp4"
+      ]
+    },
+    "sendVoice": {
+      "method": "POST",
+      "path": "/v1/sendVoice",
+      "params": [
+        "chatId",
+        "data",
+        "filename",
+        "mimetype",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "data",
+        "mimetype"
+      ],
+      "mimetypes": [
+        "audio/ogg"
+      ]
+    },
+    "sendFile": {
+      "method": "POST",
+      "path": "/v1/sendFile",
+      "params": [
+        "chatId",
+        "data",
+        "filename",
+        "mimetype",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "data",
+        "mimetype"
+      ],
+      "mimetypes": [
+        "application/pdf",
+        "text/plain"
+      ]
+    },
+    "sendLocation": {
+      "method": "POST",
+      "path": "/v1/sendLocation",
+      "params": [
+        "chatId",
+        "latitude",
+        "longitude",
+        "phone",
+        "replyTo",
+        "text"
+      ],
+      "required": [
+        "latitude",
+        "longitude"
+      ]
+    },
+    "reaction": {
+      "method": "POST",
+      "path": "/v1/reaction",
+      "params": [
+        "chatId",
+        "id",
+        "phone",
+        "text"
+      ],
+      "required": [
+        "id",
+        "text"
+      ]
+    },
+    "seen": {
+      "method": "POST",
+      "path": "/v1/seen",
+      "params": [
+        "chatId",
+        "phone"
+      ],
+      "required": []
+    },
+    "typing": {
+      "method": "POST",
+      "path": "/v1/typing",
+      "params": [
+        "active",
+        "chatId",
+        "duration",
+        "phone"
+      ],
+      "required": [
+        "active"
+      ]
+    },
+    "sendOtp": {
+      "method": "POST",
+      "path": "/v1/sendOtp",
+      "params": [
+        "appName",
+        "locale",
+        "phoneNumber",
+        "userIp"
+      ],
+      "required": [
+        "phoneNumber"
+      ]
+    },
+    "verifyOtp": {
+      "method": "POST",
+      "path": "/v1/verifyOtp",
+      "params": [
+        "code",
+        "id"
+      ],
+      "required": [
+        "code",
+        "id"
+      ]
+    }
+  },
+  "errors": {
+    "already_used": 422,
+    "contact_required": 403,
+    "expired": 422,
+    "gateway_error": 502,
+    "instance_unavailable": 409,
+    "invalid_key": 401,
+    "invalid_request": 400,
+    "no_whatsapp": 422,
+    "not_connected": 409,
+    "not_found": 404,
+    "otp_disabled": 409,
+    "otp_limit": 429,
+    "payload_too_large": 413,
+    "policy_denied": 403,
+    "presence_limit": 429,
+    "reaction_limit": 429,
+    "scope_denied": 403,
+    "sending_limit": 429,
+    "too_many_attempts": 422,
+    "whatsapp_limited": 429,
+    "wrong_code": 422
+  }
+}

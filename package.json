@@ -1,0 +1,47 @@
+{
+  "name": "yotsap",
+  "version": "0.1.0",
+  "description": "Official Node.js client for the Yotsap API: send WhatsApp messages and verification codes, verify webhooks.",
+  "keywords": [
+    "yotsap",
+    "whatsapp",
+    "otp",
+    "messaging",
+    "webhooks"
+  ],
+  "homepage": "https://yotsap.com",
+  "bugs": "https://github.com/Digitalbrainsagency/yotsap-node/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Digitalbrainsagency/yotsap-node.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "lint": "biome ci .",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test \"test/*.test.ts\"",
+    "contract": "node scripts/contract.mjs",
+    "prepublishOnly": "npm run lint && npm test && npm run contract"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
