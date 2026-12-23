@@ -190,7 +190,10 @@ export class Yotsap {
     }
 
     const { status, headers } = response
-    const requestId = headers.get('x-request-id') ?? undefined
+    // Text from the server is only repeated in an error if it has the expected form and does not contain the key.
+    const safe = (value: unknown, form: RegExp) =>
+      typeof value === 'string' && form.test(value) && !value.includes(this.#apiKey) ? value : undefined
+    const requestId = safe(headers.get('x-request-id'), /^[\w-]{1,64}$/)
     let json: unknown
     try {
       json = JSON.parse(text)
@@ -204,12 +207,15 @@ export class Yotsap {
     }
 
     const data = (json as { data?: { error?: unknown; attemptsLeft?: unknown; retryAfter?: unknown } } | null | undefined)?.data
-    if (typeof data?.error === 'string') {
-      throw fail(status >= 500, `${data.error} (HTTP ${status})`, data.error, {
+    const code = safe(data?.error, /^[a-z][a-z0-9_]{0,63}$/)
+    // Only a 4xx is a refusal. Anything else may come after the message was accepted.
+    const uncertain = status < 400 || status >= 500 || status === 408
+    if (code) {
+      throw fail(uncertain, `${code} (HTTP ${status})`, code, {
         status,
         requestId,
-        attemptsLeft: seconds(data.attemptsLeft),
-        retryAfter: seconds(data.retryAfter) ?? seconds(headers.get('retry-after')),
+        attemptsLeft: seconds(data?.attemptsLeft),
+        retryAfter: seconds(data?.retryAfter) ?? seconds(headers.get('retry-after')),
       })
     }
     // Refused before reaching the application (HTML page): nothing was sent.
@@ -217,7 +223,7 @@ export class Yotsap {
       const retryAfter = seconds(headers.get('x-ratelimit-reset')) ?? seconds(headers.get('retry-after'))
       throw fail(false, 'too many calls per minute (HTTP 429)', 'rate_limited', { status, requestId, retryAfter })
     }
-    throw fail(status >= 500, `unexpected answer (HTTP ${status})`, 'invalid_response', { status, requestId })
+    throw fail(uncertain, `unexpected answer (HTTP ${status})`, 'invalid_response', { status, requestId })
   }
 }
 

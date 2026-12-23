@@ -21,6 +21,8 @@ for (const [label, answer, code] of [
   ['502 in HTML', html(502), 'invalid_response'],
   ['503', html(503), 'invalid_response'],
   ['504', html(504), 'invalid_response'],
+  ['408', html(408), 'invalid_response'],
+  ['redirect', html(302), 'invalid_response'],
   ['dropped connection', (res: { destroy(): void }) => res.destroy(), 'network_error'],
   ['unreadable 200', html(200), 'invalid_response'],
 ] as const) {
@@ -124,6 +126,15 @@ test('the key never shows', async () => {
       (e: Error) => e instanceof TypeError && !inspect(e).includes(KEY),
     )
   }
+})
+
+test('a server that repeats the key does not make it appear in the error', async (t) => {
+  const { client } = await simulate(t, [
+    json(400, { data: { error: KEY } }, { 'x-request-id': KEY }),
+    json(400, { data: { error: `Bad key ${KEY}` } }, { 'x-request-id': `id-${KEY}` }),
+    json(400, { message: KEY, data: { error: 'invalid_request' } }),
+  ])
+  for (const code of ['invalid_response', 'invalid_response', 'invalid_request']) assert.equal((await caught(client.sendText(text))).code, code)
 })
 
 test('baseUrl: https only, except on this machine', () => {
