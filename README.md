@@ -9,7 +9,7 @@ Official Node.js client for the [Yotsap](https://yotsap.com) API: send WhatsApp 
 ## Install
 
 ```bash
-npm install yotsap
+npm install yotsap-node
 ```
 
 ## Send a message
@@ -17,7 +17,7 @@ npm install yotsap
 Create a key in your Yotsap client area. A key belongs to one number.
 
 ```js
-import { Yotsap } from 'yotsap'
+import { Yotsap } from 'yotsap-node'
 
 const yotsap = new Yotsap({ apiKey: process.env.YOTSAP_KEY })
 
@@ -79,7 +79,7 @@ Here `phoneNumber` starts with `+`.
 | `YotsapUncertainError` | The connection failed during a send: **the message may already be gone.** |
 
 ```js
-import { YotsapError, YotsapUncertainError } from 'yotsap'
+import { YotsapError, YotsapUncertainError } from 'yotsap-node'
 
 try {
   await yotsap.sendText({ phone: '212600000000', text: 'Hello' })
@@ -102,7 +102,7 @@ Pass the **raw** body, before any JSON parsing.
 
 ```js
 import express from 'express'
-import { verifyWebhook, YotsapWebhookError } from 'yotsap'
+import { verifyWebhook, YotsapWebhookError } from 'yotsap-node'
 
 const app = express()
 

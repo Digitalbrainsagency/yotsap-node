@@ -1,7 +1,7 @@
 import { createServer, type IncomingHttpHeaders, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import type { TestContext } from 'node:test'
-import { Yotsap, type YotsapOptions } from 'yotsap'
+import { Yotsap, type YotsapOptions } from 'yotsap-node'
 
 export const KEY = 'test_key_never_real'
 export interface Call {

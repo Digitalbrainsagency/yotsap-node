@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { test } from 'node:test'
 import { inspect } from 'node:util'
-import { Yotsap, YotsapError, YotsapUncertainError } from 'yotsap'
+import { Yotsap, YotsapError, YotsapUncertainError } from 'yotsap-node'
 import { html, json, KEY, refusal, simulate } from './helpers.ts'
 
 const text = { phone: '212600000000', text: 'Hello' }

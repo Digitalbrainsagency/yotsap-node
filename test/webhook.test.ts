@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
 import { test } from 'node:test'
-import { verifyWebhook, YotsapWebhookError } from 'yotsap'
+import { verifyWebhook, YotsapWebhookError } from 'yotsap-node'
 
 const secret = 'test_secret'
 const event = { id: 'evt_1', event: 'message', instanceId: 'i', createdAt: '2026-12-22T10:00:00.000Z', payload: { body: 'Bonjour é 👍' } }
